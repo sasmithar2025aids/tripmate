@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../App.css";
@@ -10,9 +11,24 @@ function Login() {
 
     function login(e) {
         e.preventDefault();
-        console.log("Email:", email);
-        console.log("Password:", password);
-        navigate("/dashboard");
+
+        const registeredUser = JSON.parse(
+            localStorage.getItem("registeredUser")
+        );
+
+        if (
+            registeredUser &&
+            registeredUser.email === email &&
+            registeredUser.password === password
+        ) {
+            console.log("Login Successful");
+            console.log("Email:", email);
+            console.log("Password:", password);
+
+            navigate("/dashboard");
+        } else {
+            alert("Invalid Email or Password");
+        }
     }
 
     return (

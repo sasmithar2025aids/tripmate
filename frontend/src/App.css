@@ -15,45 +15,46 @@
 }
 
 .login-card {
-    width: 720px;
+    width: 550px;
     background: white;
-    padding: 55px 65px;
-    border-radius: 20px;
+    padding: 30px;
+    border-radius: 15px;
     text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .login-card h1 {
-    font-size: 30px;
+    font-size: 24px;
     color: #5865d8;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .login-card h2 {
-    font-size: 42px;
+    font-size: 30px;
     color: #333;
-    margin-bottom: 45px;
+    margin-bottom: 25px;
 }
 
 .login-card input {
     width: 100%;
-    height: 80px;
-    padding: 20px;
-    margin-bottom: 35px;
+    height: 55px;
+    padding: 15px;
+    margin-bottom: 18px;
     background: #f0f0f0;
     border: none;
     border-radius: 10px;
-    font-size: 25px;
+    font-size: 17px;
     outline: none;
 }
 
 .login-btn {
     width: 100%;
-    height: 80px;
+    height: 58px;
     background: #5865d8;
     color: white;
     border: none;
     border-radius: 10px;
-    font-size: 27px;
+    font-size: 20px;
     cursor: pointer;
 }
 
@@ -62,8 +63,8 @@
 }
 
 .login-card p {
-    margin-top: 25px;
-    font-size: 18px;
+    margin-top: 18px;
+    font-size: 16px;
     color: #444;
 }
 
@@ -71,7 +72,7 @@
     background: none;
     border: none;
     color: #5865d8;
-    font-size: 19px;
+    font-size: 17px;
     cursor: pointer;
     margin-top: 10px;
 }
@@ -81,16 +82,16 @@
 }
 
 .login-card .admin-text {
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
 .admin-btn {
     background: #5865d8;
     color: white;
-    padding: 14px 35px;
+    padding: 10px 25px;
     border: none;
     border-radius: 8px;
-    font-size: 18px;
+    font-size: 16px;
     cursor: pointer;
     margin-top: 10px;
 }
@@ -100,9 +101,9 @@
 }
 
 .login-card .project-title {
-    font-size: 13px;
+    font-size: 12px;
     color: #888;
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 .register-page {
@@ -116,46 +117,46 @@
 }
 
 .register-card {
-    width: 900px;
+    width: 550px;
     background: white;
-    padding: 50px;
-    border-radius: 20px;
+    padding: 30px;
+    border-radius: 15px;
     text-align: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .register-card h1 {
-    font-size: 38px;
+    font-size: 28px;
     color: #5865d8;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
 .register-card h2 {
-    font-size: 42px;
+    font-size: 30px;
     color: #333;
-    margin-bottom: 40px;
+    margin-bottom: 25px;
 }
 
 .register-card input {
     width: 100%;
-    height: 88px;
-    padding: 20px 30px;
-    margin-bottom: 20px;
+    height: 55px;
+    padding: 15px;
+    margin-bottom: 15px;
     background: #f0f0f0;
     border: none;
-    border-radius: 18px;
-    font-size: 25px;
+    border-radius: 10px;
+    font-size: 17px;
     outline: none;
 }
 
 .register-card .register-btn {
     width: 100%;
-    height: 90px;
+    height: 58px;
     background: #5865d8;
     color: white;
     border: none;
-    border-radius: 18px;
-    font-size: 28px;
+    border-radius: 10px;
+    font-size: 20px;
     cursor: pointer;
     margin-top: 5px;
 }
@@ -165,8 +166,8 @@
 }
 
 .register-card p {
-    margin-top: 30px;
-    font-size: 22px;
+    margin-top: 20px;
+    font-size: 17px;
     color: #333;
 }
 
@@ -174,7 +175,7 @@
     background: none;
     border: none;
     color: #5865d8;
-    font-size: 22px;
+    font-size: 17px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -184,31 +185,26 @@
 }
 
 @media (max-width: 768px) {
-    .login-card {
-        width: 90%;
-        padding: 30px;
-    }
-
-    .login-card h2 {
-        font-size: 30px;
-    }
-
+    .login-card,
     .register-card {
         width: 90%;
         padding: 25px;
     }
 
+    .login-card h2,
     .register-card h2 {
-        font-size: 30px;
+        font-size: 26px;
     }
 
+    .login-card input,
     .register-card input {
-        height: 60px;
-        font-size: 18px;
+        height: 50px;
+        font-size: 16px;
     }
 
+    .login-btn,
     .register-card .register-btn {
-        height: 65px;
-        font-size: 22px;
+        height: 52px;
+        font-size: 18px;
     }
 }

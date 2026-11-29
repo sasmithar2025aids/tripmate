@@ -1,3 +1,4 @@
+
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import "../App.css";
@@ -14,9 +15,20 @@ function Register() {
         e.preventDefault();
 
         if (password !== confirmPassword) {
-            alert("Passwords do not match");
+            alert("Password do not match");
             return;
         }
+
+        const userData = {
+            name: name,
+            email: email,
+            password: password
+        };
+
+        localStorage.setItem("registeredUser", JSON.stringify(userData));
+
+        console.log("Registration Successful");
+        console.log(userData);
 
         alert("Registration successful!");
         navigate("/login");
