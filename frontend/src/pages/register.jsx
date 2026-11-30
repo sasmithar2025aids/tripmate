@@ -1,6 +1,7 @@
 
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import API from "../components/formschema/api";
 import "../App.css";
 
 function Register() {
@@ -11,7 +12,7 @@ function Register() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
 
-    const handleRegister = (e) => {
+    const handleRegister = async (e) => {
         e.preventDefault();
 
         if (password !== confirmPassword) {
@@ -25,13 +26,23 @@ function Register() {
             password: password
         };
 
-        localStorage.setItem("registeredUser", JSON.stringify(userData));
+      try {
+    const response = await API.post("api/users/register", userData);
 
+    if (response.data.success === true) {
         console.log("Registration Successful");
-        console.log(userData);
+        console.log(response.data);
 
         alert("Registration successful!");
         navigate("/login");
+    } else {
+        alert(response.data.message);
+    }
+}
+catch (error) {
+    console.log(error.response?.data);
+    alert(error.response?.data?.message || "Registration failed");
+}
     };
 
     return (

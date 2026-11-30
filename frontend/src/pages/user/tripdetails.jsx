@@ -14,7 +14,6 @@ function TripDetails() {
       <button onClick={() => navigate("/expenses")}>
         Expenses
       </button>
-
       <button onClick={() => navigate("/groupchat")}>
         Group Chat
       </button>
