@@ -1,61 +1,65 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "../App.css";
 
 function AdminLogin() {
-
-    const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+    const navigate = useNavigate();
+
     function handleLogin(e) {
         e.preventDefault();
+
+        console.log("Admin Email:", email);
 
         navigate("/admindashboard");
     }
 
     return (
-        <div>
-            <h1>TripMate</h1>
-            <h2>Admin Login</h2>
+        <>
+            <div className="login-page">
+                <div className="login-card">
 
-            <form onSubmit={handleLogin}>
+                    <h1>TripMate</h1>
 
-                <label>Admin Email</label>
-                <br />
-                <input
-                    type="email"
-                    placeholder="Enter Admin Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
+                    <h2>Admin Login</h2>
 
-                <br /><br />
+                    <form onSubmit={handleLogin}>
 
-                <label>Password</label>
-                <br />
-                <input
-                    type="password"
-                    placeholder="Enter Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
+                        <input
+                            type="email"
+                            placeholder="Enter Admin Email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
 
-                <br /><br />
+                        <input
+                            type="password"
+                            placeholder="Enter Admin Password"
+                            required
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                        />
 
-                <button type="submit">Login</button>
+                        <button type="submit" className="login-btn">
+                            Admin Login
+                        </button>
 
-            </form>
+                    </form>
 
-            <br />
+                    <button
+                        className="register-btn"
+                        onClick={() => navigate("/login")}
+                    >
+                        Back to User Login
+                    </button>
 
-            <button onClick={() => navigate("/login")}>
-                Back to User Login
-            </button>
-
-        </div>
+                </div>
+            </div>
+        </>
     );
 }
 

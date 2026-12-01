@@ -1,110 +1,87 @@
-
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { registerSchema } from "../components/formschema/registerschema";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 import API from "../components/formschema/api";
 import "../App.css";
 
 function Register() {
     const navigate = useNavigate();
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [confirmPassword, setConfirmPassword] = useState("");
+    const { register, handleSubmit, formState: { errors } } = useForm({
+        resolver: zodResolver(registerSchema)
+    });
 
-    const handleRegister = async (e) => {
-        e.preventDefault();
+    const onSubmit = async (data) => {
+        console.log(data);
 
-        if (password !== confirmPassword) {
+        if (data.password !== data.confirmPassword) {
             alert("Password do not match");
             return;
         }
 
-        const userData = {
-            name: name,
-            email: email,
-            password: password
-        };
+        try {
+            const response = await API.post("api/users/register", data);
 
-      try {
-    const response = await API.post("api/users/register", userData);
-
-    if (response.data.success === true) {
-        console.log("Registration Successful");
-        console.log(response.data);
-
-        alert("Registration successful!");
-        navigate("/login");
-    } else {
-        alert(response.data.message);
-    }
-}
-catch (error) {
-    console.log(error.response?.data);
-    alert(error.response?.data?.message || "Registration failed");
-}
+            if (response.data.success === true) {
+                alert("Registration successful");
+                navigate("/login", { state: data });
+            } else {
+                console.log(response.data);
+            }
+        }
+        catch (error) {
+            console.log(error.response?.data);
+            alert(error.response?.data?.message || "Registration failed");
+        }
     };
 
     return (
         <div className="register-page">
             <div className="register-card">
-
                 <h1>TripMate</h1>
-
                 <h2>User Registration</h2>
-
-                <form onSubmit={handleRegister}>
-
+                <form onSubmit={handleSubmit(onSubmit)}>
                     <input
-                        type="text"
-                        placeholder="Enter your name"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        required
+                        type="text"placeholder="Enter your name"
+                        {...register("name")}
                     />
+                    <p>{errors.name?.message}</p>
 
                     <input
                         type="email"
                         placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
+                        {...register("email")}
                     />
+                    <p>{errors.email?.message}</p>
 
                     <input
                         type="password"
                         placeholder="Enter your password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
+                        {...register("password")}
                     />
+                    <p>{errors.password?.message}</p>
 
                     <input
                         type="password"
                         placeholder="Confirm your password"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        required
+                        {...register("confirmPassword")}
                     />
-
+                    
+                    <p>{errors.confirmPassword?.message}</p>
                     <button type="submit" className="register-btn">
                         Register
                     </button>
-
                 </form>
-
                 <p>Already have an account?</p>
-
                 <button
                     className="register-login-btn"
                     onClick={() => navigate("/login")}
                 >
                     Login
                 </button>
-
             </div>
         </div>
     );
 }
-
 export default Register;
