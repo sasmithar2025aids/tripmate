@@ -4,86 +4,102 @@ import API from "../components/formschema/api";
 import "../App.css";
 
 function Login() {
+
     const [logindata, setLogindata] = useState({
         email: "",
         password: ""
     });
+
     const navigate = useNavigate();
+
     function handlechange(e) {
         e.preventDefault();
+
         setLogindata({
             ...logindata,
             [e.target.name]: e.target.value
         });
     }
+
     const formsubmit = async(e) => {
         e.preventDefault();
+
         try {
             const response = await API.post("/api/users/login", logindata);
 
             if(response.data.success === true) {
+                localStorage.setItem("token", response.data.token);
+
                 alert("Login successful");
-                navigate("/dashboard", {state: response.data.message});
+
+                navigate("/dashboard", {
+                    state: response.data.user
+                });
             }
 
         } catch(error) {
-            console.log(error);
+            console.log(error.response?.data);
         }
-    }
+    };
+
     return (
-        <>
-            <div className="login-page">
-                <div className="login-card">
+        <div className="login-page">
+            <div className="login-card">
 
-                    <h1>TripMate</h1>
-                    <h2>Login</h2>
+                <h1>TripMate</h1>
+                <h2>Login</h2>
 
-                    <form onSubmit={formsubmit}>
+                <form onSubmit={formsubmit}>
 
-                        <input
-                            type="email"
-                            placeholder="Enter your email"
-                            required
-                            name="email"
-                            onChange={handlechange}
-                        />
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                        required
+                        name="email"
+                        onChange={handlechange}
+                    />
 
-                        <input
-                            type="password"
-                            placeholder="Enter your password"
-                            required
-                            name="password"
-                            onChange={handlechange}
-                        />
+                    <input
+                        type="password"
+                        placeholder="Enter your password"
+                        required
+                        name="password"
+                        onChange={handlechange}
+                    />
 
-                        <button type="submit" className="login-btn">
-                            Sign In
-                        </button>
+                    <button type="submit" className="login-btn">
+                        Sign In
+                    </button>
 
-                    </form>
+                </form>
 
-                    <p>Don't have an account?</p>
-
+                <p>
+                    Don't have an account?
                     <button
+                        type="button"
                         className="register-btn"
                         onClick={() => navigate("/register")}
                     >
                         Register
                     </button>
-                    <p className="admin-text">Are you an Admin?</p>
-                    <button
-                        className="admin-btn"
-                        onClick={() => navigate("/adminlogin")}
-                    >
-                        Admin Login
-                    </button>
+                </p>
 
-                    <p className="project-title">
-                        Travel Planning & Group Trip Management
-                    </p>
-                </div>
+                <p className="admin-text">Are you an Admin?</p>
+
+                <button
+                    type="button"
+                    className="admin-btn"
+                    onClick={() => navigate("/adminlogin")}
+                >
+                    Admin Login
+                </button>
+
+                <p className="project-title">
+                    Travel Planning & Group Trip Management
+                </p>
+
             </div>
-        </>
+        </div>
     );
 }
 

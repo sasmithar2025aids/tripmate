@@ -1,5 +1,8 @@
 const User = require("../model/user");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const dotenv = require("dotenv");
+dotenv.config();
 
 const registerUser = async(req, res) => {
     try {
@@ -62,10 +65,20 @@ const loginUser = async(req, res) => {
                 message: "Password Incorrect"
             });
         }
+        const token = jwt.sign(
+            {
+                id: user._id
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: process.env.JWT_EXPIRES
+            }
+        )
 
         res.status(200).json({
             success: true,
             message: "Login successful",
+            token: token,
             user: {
                 id: user.id,
                 name: user.name,
