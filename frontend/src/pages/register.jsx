@@ -6,6 +6,7 @@ import API from "../components/formschema/api";
 import "../App.css";
 
 function Register() {
+
     const navigate = useNavigate();
 
     const { register, handleSubmit, formState: { errors } } = useForm({
@@ -21,16 +22,16 @@ function Register() {
         }
 
         try {
-            const response = await API.post("api/users/register", data);
+            const response = await API.post("/api/users/register", data);
 
             if (response.data.success === true) {
                 alert("Registration successful");
-                navigate("/login", { state: data });
+                navigate("/login");
             } else {
                 console.log(response.data);
             }
-        }
-        catch (error) {
+
+        } catch (error) {
             console.log(error.response?.data);
             alert(error.response?.data?.message || "Registration failed");
         }
@@ -39,11 +40,15 @@ function Register() {
     return (
         <div className="register-page">
             <div className="register-card">
+
                 <h1>TripMate</h1>
                 <h2>User Registration</h2>
+
                 <form onSubmit={handleSubmit(onSubmit)}>
+
                     <input
-                        type="text"placeholder="Enter your name"
+                        type="text"
+                        placeholder="Enter your name"
                         {...register("name")}
                     />
                     <p>{errors.name?.message}</p>
@@ -67,21 +72,26 @@ function Register() {
                         placeholder="Confirm your password"
                         {...register("confirmPassword")}
                     />
-                    
                     <p>{errors.confirmPassword?.message}</p>
+
                     <button type="submit" className="register-btn">
                         Register
                     </button>
+
                 </form>
+
                 <p>Already have an account?</p>
+
                 <button
                     className="register-login-btn"
                     onClick={() => navigate("/login")}
                 >
                     Login
                 </button>
+
             </div>
         </div>
     );
 }
+
 export default Register;

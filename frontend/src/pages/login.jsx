@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../components/formschema/api";
+import { jwtDecode } from "jwt-decode";
 import "../App.css";
 
 function Login() {
@@ -28,6 +29,14 @@ function Login() {
             const response = await API.post("/api/users/login", logindata);
 
             if(response.data.success === true) {
+
+                const decode = jwtDecode(response.data.token);
+
+                if(decode.role === "admin") {
+                    alert("Please use Admin Login");
+                    return;
+                }
+
                 localStorage.setItem("token", response.data.token);
 
                 alert("Login successful");
@@ -38,7 +47,12 @@ function Login() {
             }
 
         } catch(error) {
-            console.log(error.response?.data);
+            if(error.response) {
+                console.log(error.response.data);
+                alert(error.response.data.message);
+            } else {
+                console.log(error.message);
+            }
         }
     };
 
