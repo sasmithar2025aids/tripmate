@@ -1,4 +1,3 @@
-
 const express = require("express")
 const cors = require("cors")
 const connectDB = require("./config/db")
@@ -8,13 +7,14 @@ dotenv.config()
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
+const limiter = require("./middleware/ratelimitmiddleware")
 
 const app = express()
 
 connectDB()
 
 const allowedorigins = [
-    "http://localhost:5173",
+    "http://localhost:5174",
 ]
 
 const corsOptions = {
@@ -35,13 +35,10 @@ const corsOptions = {
 
 app.use(cors(corsOptions))
 app.use(express.json())
+app.use(limiter)
 
 app.use("/api/users", authRoutes)
 app.use("/api/users", userRoutes)
-
-app.get("/", (req, res) => {
-    res.send("Welcome to Trip Management System Backend")
-})
 
 app.get("/api/get", (req, res) => {
     res.status(200).json({
