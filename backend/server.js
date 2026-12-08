@@ -15,6 +15,7 @@ connectDB()
 
 const allowedorigins = [
     "http://localhost:5173",
+    "tripmate-beryl-eight.vercel.app"
 ]
 
 const corsOptions = {
