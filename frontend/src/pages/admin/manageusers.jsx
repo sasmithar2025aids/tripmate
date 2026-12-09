@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import API from "../../components/formschema/api";
+import API from "../../components/api";
 
 function ManageUsers() {
     const [userdata, setUserdata] = useState([]);

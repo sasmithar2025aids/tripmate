@@ -14,7 +14,7 @@ const app = express()
 connectDB()
 
 const allowedorigins = [
-    "http://localhost:5174",
+    "http://localhost:5173",
     "https://tripmate-beryl-eight.vercel.app"
 ]
 
